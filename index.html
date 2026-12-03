@@ -119,7 +119,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero .quote span{display:block;margin-top:10px;font:400 11px var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
 .hero .slate{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:clamp(18px,3vh,32px);padding:0 0 10px;color:var(--dim);white-space:nowrap}
 @media (max-width:900px){
-  .hero{height:auto;min-height:0;display:flex;flex-direction:column;padding:118px var(--pad) 84px}
+  .hero{height:auto;min-height:0;display:flex;flex-direction:column;padding:150px var(--pad) 84px}
+  .vf{top:calc(clamp(70px,9vh,96px) + 32px)}
   .hero .title{position:relative;top:auto;left:auto;font-size:22vw;z-index:1}
   .hero .title.front{display:none}
   .hero .lead .w2m{display:block;font:italic 500 44px/1 var(--serif);color:var(--red2);margin-bottom:8px}
@@ -398,6 +399,16 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 @media (max-width:380px){.h2{font-size:37px}}
 @media (max-width:420px){.week{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.crit{grid-template-columns:1fr}.crit div,.crit div+div{padding:20px 0;border-right:0}.day+.day{padding-left:12px}.day{padding-right:12px}.crit h4,.day h4{font-size:22px}.crit b{font-size:52px}.crit p,.day p{font-size:14px;hyphens:auto}}
 
+
+/* контакты сверху — видны всегда */
+.cbar{position:fixed;top:0;left:0;right:0;z-index:51;height:32px;display:flex;align-items:center;justify-content:flex-end;gap:22px;
+  padding:0 var(--pad);background:var(--ink);border-bottom:1px solid var(--line);font:500 13px var(--sans);color:var(--dim)}
+.cbar a{color:var(--paper);white-space:nowrap;transition:color .2s}
+.cbar a:hover{color:var(--red2)}
+.cbar a span{color:var(--dim)}
+.nav{top:32px}
+@media (max-width:700px){.cbar{justify-content:center;gap:16px;font-size:12.5px}.cbar a span{display:none}}
+
 /* agency link + Kira */
 .navr{display:flex;gap:10px;align-items:center}
 .btn.ag{border-color:var(--line2);gap:8px}
@@ -607,6 +618,11 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   <div class="skip mono">нажми, чтобы пропустить</div>
 </div>
 
+<div class="cbar" aria-label="Контакты">
+  <a href="https://t.me/lizobezgrima">Telegram<span> @lizobezgrima</span></a>
+  <a href="tel:+79936051502">+7 993 605-15-02</a>
+  <a href="https://instagram.com/litsobezgrima_school">Instagram<span> @litsobezgrima_school</span></a>
+</div>
 <header class="nav" id="nav">
   <a href="#top" class="logo">ЛИЦО <em>без грима</em><span class="dot blink"></span></a>
   <ul>
@@ -617,7 +633,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
     <li><a href="#agency">Агентство</a></li>
     <li><a href="#tickets">Цены</a></li>
   </ul>
-  <div class="navr"><a href="agency.html" class="btn sm ag"><span class="dot"></span>Актёрское агентство</a><a href="#apply" class="btn red sm">Подать заявку</a></div>
+  <div class="navr"><a href="agency.html" class="btn sm ag"><span class="dot"></span>Актёрское агентство</a><a href="#apply" class="btn red sm">Записаться</a></div>
 </header>
 
 <main id="top">
@@ -636,7 +652,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   </div>
   <div class="lead">
     <div class="w2m">без грима</div>
-    <div class="sub">Практика актёрского мастерства<br>для кино</div>
+    <div class="sub">Практика актёрского мастерства<br>для кино</div>
     <p>Осваиваем игру в кадре через разные техники: метод Мейснера, метод Демидова, импровизация. Пробы каждую неделю, гости из кино и своё актёрское агентство. С нуля или если ты уже актёр.</p>
     <div class="row">
       <a href="#faculties" class="btn red" data-tabgo="2">Я начинаю с нуля</a>
@@ -657,7 +673,25 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 
 
 <!-- ABOUT -->
-<section class="sec about" id="about">
+<!-- GUESTS -->
+<section class="sec" id="guests" >
+  <div class="wrap">
+    <div class="slate-h mono">Гости курса</div>
+    <h2 class="h2" data-r>Приходят те,<br>кто <em>снимается</em></h2>
+    <p class="intro" data-r="2">Очные мастер-классы ведут действующие актёры, режиссёры и&nbsp;кастинг-директоры. Разбирают ваши работы и&nbsp;рассказывают, как всё устроено на&nbsp;площадке.</p>
+    <div class="guests">
+      <div class="guest" data-r><div class="ph"><img src="img/guests/davydov-v3.jpg" alt="Константин Давыдов" loading="lazy"></div><div class="t"><span class="mono">Актёр театра и кино</span><h4>Константин Давыдов</h4><p>Паша в сериале «Чернобыль: Зона отчуждения», «Бесстыдники». Выпускник Щукинского училища.</p></div></div>
+      <div class="guest" data-r="2"><div class="ph"><img src="img/guests/rudakovsky-v3.jpg" alt="Марк Рудаковский" loading="lazy"></div><div class="t"><span class="mono">Актёр и хоккеист</span><h4>Марк Рудаковский</h4><p>Хоккеист и киноактёр из Минска. «Кулинарный техникум», «Капитан Крюк», «Инспектор Гаврилов-2», участник шоу «Титаны».</p></div></div>
+      <div class="guest" data-r="3"><div class="ph"><img src="img/guests/oznobikhin.jpg" alt="Игорь Ознобихин" loading="lazy"></div><div class="t"><span class="mono">Актёр театра и кино</span><h4>Игорь Ознобихин</h4><p>Звезда сериала «Реальные пацаны».</p></div></div>
+      <div class="guest" data-r><div class="ph"><img src="img/guests/vereshchagin.jpg" alt="Владимир Верещагин" loading="lazy"></div><div class="t"><span class="mono">Продюсер</span><h4>Владимир Верещагин</h4><p>Больше десяти лет работал в Disney в России, один из продюсеров «Последнего богатыря». Руководит семейным контентом на «Кинопоиске».</p></div></div>
+      <div class="guest" data-r="2"><div class="ph"><img src="img/guests/ovchinnikov.jpg" alt="Егор Овчинников" loading="lazy"></div><div class="t"><span class="mono">Актёр</span><h4>Егор Овчинников</h4><p>Сериалы «Телохранители», «Кукушкин».</p></div></div>
+      <div class="guest" data-r="3"><div class="ph"><img src="img/guests/poplavskaya.jpg" alt="Ангелина Поплавская" loading="lazy"></div><div class="t"><span class="mono">Актриса театра и кино</span><h4>Ангелина Поплавская</h4><p>Кристина в сериале «Дылды», главная роль в «Алиса против правил», Таня Мещерская в «Арбатских тайнах». Выпускница Школы-студии МХАТ.</p></div></div>
+      <div class="guest more" data-r="4"><b>+</b><h4>И другие гости потока</h4><p>Актёры, режиссёры и кастинг-директоры. Имена объявляем перед стартом.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about" style="padding-top:0">
   <div class="wrap">
     <div class="slate-h mono">Кто ведёт</div>
     <h2 class="h2" data-r>Десять лет на льду.<br>Потом <em>сцена</em></h2>
@@ -668,42 +702,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
       </div>
       <div class="txt">
         <p data-r>Артур из Уфы. Больше десяти лет играл в хоккей, а потом выбрал сцену. Учился в студии <strong>Константина Хабенского</strong>, у мастера, который выучил Хабенского, Пореченкова и Раппопорт. Сыграл Рената Файзулина в «Молодёжке. Новой смене» и снялся в «Космос засыпает» с Марком Эйдельштейном.</p>
-        <p data-r="2">Из спорта он принёс то, чего не хватает большинству актёрских школ: <strong>режим, повтор и честный счёт</strong>. Здесь учат как на тренировке. Сделал, показал, получил разбор, сделал снова. Пока не станет телом, а не теорией.</p>
-        <div class="facts" data-r="3">
-          <div><b>10+</b><span>лет профессионального хоккея</span></div>
-          <div><b>Хабенский</b><span>учился в студии Константина Хабенского</span></div>
-          <div><b>«Космос»</b><span>«Космос засыпает» вместе с Марком Эйдельштейном («Анора»)</span></div>
-          <div><b>2026</b><span>«Ледниковый период», Первый канал</span></div>
-        </div>
-        <div class="filmo" data-r="4">
-          <span class="mono">Фильмография · выборочно</span>
-          <ul>
-            <li>«Космос засыпает» · с Марком Эйдельштейном («Анора») <span>2026</span></li>
-            <li>«Молодёжка. Новая смена» 1–2 · Ренат Файзулин <span>2024–26</span></li>
-            <li>«СуперИвановы» · Павел <span>сериал</span></li>
-            <li>«Тень. Взять Гордея» · Марат <span>2022</span></li>
-            <li>«Военная полиция» · Халимов <span>сериал</span></li>
-          </ul>
-        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- GUESTS -->
-<section class="sec" id="guests" style="padding-top:0">
-  <div class="wrap">
-    <div class="slate-h mono">Гости курса</div>
-    <h2 class="h2" data-r>Приходят те,<br>кто <em>снимается</em></h2>
-    <p class="intro" data-r="2">Очные мастер-классы ведут действующие актёры, режиссёры и&nbsp;кастинг-директоры. Разбирают ваши работы и&nbsp;рассказывают, как всё устроено на&nbsp;площадке.</p>
-    <div class="guests">
-      <div class="guest" data-r><div class="ph"><img src="img/guests/davydov-v3.jpg" alt="Константин Давыдов" loading="lazy"></div><div class="t"><span class="mono">Актёр театра и кино</span><h4>Константин Давыдов</h4><p>Паша в сериале «Чернобыль: Зона отчуждения», «Бесстыдники». Выпускник Щукинского училища.</p></div></div>
-      <div class="guest" data-r="2"><div class="ph"><img src="img/guests/rudakovsky-v3.jpg" alt="Марк Рудаковский" loading="lazy"></div><div class="t"><span class="mono">Актёр и хоккеист</span><h4>Марк Рудаковский</h4><p>Хоккеист и киноактёр из Минска. «Кулинарный техникум», «Капитан Крюк», «Инспектор Гаврилов-2», участник шоу «Титаны».</p></div></div>
-      <div class="guest" data-r="3"><div class="ph"><img src="img/guests/oznobikhin.jpg" alt="Игорь Ознобихин" loading="lazy"></div><div class="t"><span class="mono">Актёр театра и кино</span><h4>Игорь Ознобихин</h4><p>Звезда сериала «Реальные пацаны».</p></div></div>
-      <div class="guest" data-r><div class="ph"><img src="img/guests/vereshchagin.jpg" alt="Владимир Верещагин" loading="lazy"></div><div class="t"><span class="mono">Продюсер</span><h4>Владимир Верещагин</h4><p>Больше десяти лет работал в Disney в России, один из продюсеров «Последнего богатыря». Руководит семейным контентом на «Кинопоиске».</p></div></div>
-      <div class="guest" data-r="2"><div class="ph"><img src="img/guests/ovchinnikov.jpg" alt="Егор Овчинников" loading="lazy"></div><div class="t"><span class="mono">Актёр</span><h4>Егор Овчинников</h4><p>Сериалы «Телохранители», «Кукушкин».</p></div></div>
-      <div class="guest" data-r="3"><div class="ph"><img src="img/guests/poplavskaya.jpg" alt="Ангелина Поплавская" loading="lazy"></div><div class="t"><span class="mono">Актриса театра и кино</span><h4>Ангелина Поплавская</h4><p>Кристина в сериале «Дылды», главная роль в «Алиса против правил», Таня Мещерская в «Арбатских тайнах». Выпускница Школы-студии МХАТ.</p></div></div>
-      <div class="guest more" data-r="4"><b>+</b><h4>И другие гости потока</h4><p>Актёры, режиссёры и кастинг-директоры. Имена объявляем перед стартом.</p></div>
     </div>
   </div>
 </section>
@@ -1036,7 +1035,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 </footer>
 </main>
 
-<div class="mcta" id="mcta"><a href="#apply" class="btn red">Подать заявку</a></div>
+<div class="mcta" id="mcta"><a href="#apply" class="btn red">Записаться</a></div>
 
 <script>
 (function(){
@@ -1079,7 +1078,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   var nav=document.getElementById('nav'),mcta=document.getElementById('mcta');
   function onScroll(){var y=window.scrollY;nav.classList.toggle('solid',y>40);
     var a=document.getElementById('apply').getBoundingClientRect().top;
-    mcta.classList.toggle('show',y>window.innerHeight*.8&&a>window.innerHeight)}
+    mcta.classList.toggle('show',a>window.innerHeight*.6)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   // reveal
